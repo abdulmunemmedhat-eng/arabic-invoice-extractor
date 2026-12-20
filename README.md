@@ -153,7 +153,7 @@ It takes a few seconds on a laptop CPU. Useful flags:
 python run.py --count 60          # a bigger dataset
 python run.py --seed 7            # a different, still reproducible dataset
 python run.py --ocr --ocr-limit 5 # optional OCR path, 5 invoices (README numbers use 30)
-python -m pytest -q               # 64 passed, 1 skipped
+python -m pytest -q               # 60 passed, 5 skipped (see Tests)
 ```
 
 Extract a single file from Python:
@@ -435,19 +435,26 @@ is untouched by any of this.
 ## Tests
 
 ```bash
-python -m pytest -q      # 64 passed, 1 skipped
+python -m pytest -q      # 60 passed, 5 skipped
 ```
 
-On a machine that has Tesseract and the `ara` data installed the OCR test runs
-instead of skipping, and the same command reports `65 passed`.
+That is what the documented install reports: `requirements.txt` plus `pytest`,
+which is also all the workflow installs. The five skips belong to the optional
+OCR path, whose extras `requirements.txt` deliberately leaves out: one test in
+`tests/test_ocr.py` needs `pytesseract` and a Tesseract build with the `ara`
+data, and the four binarising cases of
+`test_binarising_modes_return_a_black_and_white_page` in
+`tests/test_ocr_preprocess.py` need `cv2` (`opencv-python-headless`). With both
+extras installed but no `ara` data the same command reports `64 passed, 1
+skipped`; with the `ara` data as well it reports `65 passed`.
 
 The suite covers the normalisation rules (presentation forms, Arabic-Indic
 digits, four date formats, number parsing), the generator (determinism, the
 arithmetic of every invoice, text-layer PDFs), the extractor end to end on
 freshly generated invoices (header fields, money, line items, multi-line
 descriptions, CSV export, both digit styles), and the OCR path, which skips
-itself when Tesseract or the Arabic data is missing (that is the one skip on a
-machine without `tesseract-ocr-ara`). Four more areas are pinned too:
+itself when `pytesseract`, Tesseract or the Arabic data is missing (one of the
+five skips on the documented install). Four more areas are pinned too:
 `test_pre_tax_total_is_not_read_as_the_tax_amount` and its sibling cover the
 `الإجمالي قبل الضريبة` bug, `test_after_tax_total_is_not_read_as_the_tax_amount`
 and `test_pre_tax_and_after_tax_labels_do_not_cross_over` cover the opposite
@@ -458,8 +465,9 @@ attempts the customer name instead of returning an empty string, and
 
 The same suite runs in GitHub Actions on Python 3.10, 3.11 and 3.12
 (`.github/workflows/tests.yml`). The workflow installs `requirements.txt` and
-`pytest` and nothing else: no network access is needed after that, and the OCR
-test skips itself because Tesseract is not installed there.
+`pytest` and nothing else: no network access is needed after that, and the five
+optional OCR tests skip themselves because neither `pytesseract` nor `cv2` is
+installed there.
 
 ## Project structure
 
@@ -483,7 +491,7 @@ arabic-invoice-extractor/
 ├── evaluation/
 │   ├── metrics.py             normalization-aware exact match and F1
 │   └── baseline.py            the naive comparison
-├── tests/                     64 tests + 1 optional OCR test
+├── tests/                     65 tests, 5 of them need the OCR extras
 │   └── fixtures/              the hand-drawn invoice and its ground truth
 ├── tools/make_assets.py       regenerates the images in assets/
 ├── tools/score_outside_invoice.py  scores the hand-drawn invoice
