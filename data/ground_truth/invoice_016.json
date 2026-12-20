@@ -1,0 +1,53 @@
+{
+  "invoice_number": "1016",
+  "invoice_date": "2026-05-31",
+  "vendor_name": "شركة القاهرة الحديثة للأثاث",
+  "vendor_tax_id": "409-566-173",
+  "customer_name": "شركة المستقبل للتعليم",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "مكتب خشبي ١٦٠ × ٨٠ سم - لون بني",
+      "quantity": 12,
+      "unit_price": 4100.0,
+      "line_total": 49200.0
+    },
+    {
+      "description": "طباعة كتالوج ٦٤ صفحة - ورق مصقول - ١٠٠ نسخة",
+      "quantity": 12,
+      "unit_price": 3200.0,
+      "line_total": 38400.0
+    },
+    {
+      "description": "جهاز عرض بيانات دقة فل اتش دي - ٣٢٠٠ لومن",
+      "quantity": 2,
+      "unit_price": 8900.0,
+      "line_total": 17800.0
+    },
+    {
+      "description": "ورق طباعة A4 عبوة ٥٠٠ ورقة - ٨٠ جم",
+      "quantity": 4,
+      "unit_price": 185.0,
+      "line_total": 740.0
+    }
+  ],
+  "subtotal": 106140.0,
+  "tax_rate": 0.14,
+  "tax_amount": 14859.6,
+  "total": 120999.6,
+  "printed": {
+    "invoice_number": "١٠١٦",
+    "date": "٢٠٢٦-٠٥-٣١",
+    "due_date": "٢٠٢٦-٠٦-١٥",
+    "subtotal": "١٠٦٬١٤٠٫٠٠",
+    "tax_amount": "١٤٬٨٥٩٫٦٠",
+    "total": "١٢٠٬٩٩٩٫٦٠ EGP",
+    "tax_rate": "١٤%"
+  },
+  "style": {
+    "arabic_digits": true,
+    "date_format": "iso",
+    "currency_label": "EGP",
+    "tax_rate": 0.14
+  }
+}

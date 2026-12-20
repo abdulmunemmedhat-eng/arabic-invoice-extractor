@@ -1,0 +1,26 @@
+{
+  "invoice_number": "1008",
+  "invoice_date": "2026-03-18",
+  "vendor_name": "شركة قناة السويس للتوريدات",
+  "vendor_tax_id": "981-245-730",
+  "customer_name": "شركة الدلتا للأغذية",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "أقلام حبر جاف علبة 12 قلم - أزرق",
+      "quantity": 5.0,
+      "unit_price": 55.0,
+      "line_total": 275.0
+    },
+    {
+      "description": "مكتب خشبي 160 × 80 سم - لون بني",
+      "quantity": 1.0,
+      "unit_price": 4100.0,
+      "line_total": 4100.0
+    }
+  ],
+  "subtotal": 4375.0,
+  "tax_rate": 0.14,
+  "tax_amount": 612.5,
+  "total": 4987.5
+}

@@ -1,0 +1,47 @@
+{
+  "invoice_number": "1017",
+  "invoice_date": "2026-06-10",
+  "vendor_name": "شركة الإسكندرية للمعدات",
+  "vendor_tax_id": "275-618-449",
+  "customer_name": "مؤسسة العروبة للطباعة",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "شاحن متعدد المنافذ ٤ منافذ - ٦٠ واط",
+      "quantity": 9,
+      "unit_price": 420.0,
+      "line_total": 3780.0
+    },
+    {
+      "description": "بطاقة ذاكرة ٦٤ جيجابايت - كلاس ١٠",
+      "quantity": 3,
+      "unit_price": 310.0,
+      "line_total": 930.0
+    },
+    {
+      "description": "خدمة صيانة دورية زيارة شهرية لمدة ٦ أشهر",
+      "quantity": 12,
+      "unit_price": 1800.0,
+      "line_total": 21600.0
+    }
+  ],
+  "subtotal": 26310.0,
+  "tax_rate": 0.05,
+  "tax_amount": 1315.5,
+  "total": 27625.5,
+  "printed": {
+    "invoice_number": "1017",
+    "date": "10/06/2026",
+    "due_date": "25/06/2026",
+    "subtotal": "26,310.00",
+    "tax_amount": "1,315.50",
+    "total": "27,625.50 جنيه مصري",
+    "tax_rate": "5%"
+  },
+  "style": {
+    "arabic_digits": false,
+    "date_format": "dmy",
+    "currency_label": "جنيه مصري",
+    "tax_rate": 0.05
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "invoice_number": "1012",
+  "invoice_date": "2026-04-23",
+  "vendor_name": "شركة سيناء للخدمات الهندسية",
+  "vendor_tax_id": "731-905-228",
+  "customer_name": "شركة الرواد للبرمجيات",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "أقلام حبر جاف علبة 12 قلم - أزرق",
+      "quantity": 1.0,
+      "unit_price": 55.0,
+      "line_total": 55.0
+    },
+    {
+      "description": "مكبر صوت مكتبي منفذ يو إس بي - 5 واط",
+      "quantity": 4.0,
+      "unit_price": 340.0,
+      "line_total": 1360.0
+    }
+  ],
+  "subtotal": 1415.0,
+  "tax_rate": 0.14,
+  "tax_amount": 198.1,
+  "total": 1613.1
+}

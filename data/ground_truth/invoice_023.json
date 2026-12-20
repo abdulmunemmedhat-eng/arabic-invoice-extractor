@@ -1,0 +1,59 @@
+{
+  "invoice_number": "1023",
+  "invoice_date": "2026-08-04",
+  "vendor_name": "مؤسسة الدلتا التجارية",
+  "vendor_tax_id": "512-330-946",
+  "customer_name": "شركة البحر الأحمر للسياحة",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "دباسة مكتبية معدن - تدبس ٢٥ ورقة",
+      "quantity": 7,
+      "unit_price": 78.0,
+      "line_total": 546.0
+    },
+    {
+      "description": "جهاز عرض بيانات دقة فل اتش دي - ٣٢٠٠ لومن",
+      "quantity": 6,
+      "unit_price": 8900.0,
+      "line_total": 53400.0
+    },
+    {
+      "description": "مكبر صوت مكتبي منفذ يو إس بي - ٥ واط",
+      "quantity": 9,
+      "unit_price": 340.0,
+      "line_total": 3060.0
+    },
+    {
+      "description": "ورق طباعة A4 عبوة ٥٠٠ ورقة - ٨٠ جم",
+      "quantity": 9,
+      "unit_price": 185.0,
+      "line_total": 1665.0
+    },
+    {
+      "description": "مكتب خشبي ١٦٠ × ٨٠ سم - لون بني",
+      "quantity": 12,
+      "unit_price": 4100.0,
+      "line_total": 49200.0
+    }
+  ],
+  "subtotal": 107871.0,
+  "tax_rate": 0.05,
+  "tax_amount": 5393.55,
+  "total": 113264.55,
+  "printed": {
+    "invoice_number": "1023",
+    "date": "04.08.2026",
+    "due_date": "19.08.2026",
+    "subtotal": "107,871.00",
+    "tax_amount": "5,393.55",
+    "total": "113,264.55 جنيه مصري",
+    "tax_rate": "5%"
+  },
+  "style": {
+    "arabic_digits": false,
+    "date_format": "dmy_dots",
+    "currency_label": "جنيه مصري",
+    "tax_rate": 0.05
+  }
+}

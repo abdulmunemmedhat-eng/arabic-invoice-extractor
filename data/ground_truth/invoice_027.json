@@ -1,0 +1,47 @@
+{
+  "invoice_number": "1027",
+  "invoice_date": "2026-09-07",
+  "vendor_name": "شركة القاهرة الحديثة للأثاث",
+  "vendor_tax_id": "409-566-173",
+  "customer_name": "شركة المستقبل للتعليم",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "شاشة ٢٤ بوصة دقة ١٩٢٠ في ١٠٨٠ - منفذ إتش دي إم آي",
+      "quantity": 11,
+      "unit_price": 3250.0,
+      "line_total": 35750.0
+    },
+    {
+      "description": "كرتون تغليف مقاس ٤٠ في ٣٠ في ٣٠ سم - ٢٥ قطعة",
+      "quantity": 9,
+      "unit_price": 260.0,
+      "line_total": 2340.0
+    },
+    {
+      "description": "ماوس لاسلكي وصلة يو إس بي - بطارية أيه أيه",
+      "quantity": 2,
+      "unit_price": 195.0,
+      "line_total": 390.0
+    }
+  ],
+  "subtotal": 38480.0,
+  "tax_rate": 0.05,
+  "tax_amount": 1924.0,
+  "total": 40404.0,
+  "printed": {
+    "invoice_number": "1027",
+    "date": "07.09.2026",
+    "due_date": "22.09.2026",
+    "subtotal": "38,480.00",
+    "tax_amount": "1,924.00",
+    "total": "40,404.00 ج.م",
+    "tax_rate": "5%"
+  },
+  "style": {
+    "arabic_digits": false,
+    "date_format": "dmy_dots",
+    "currency_label": "ج.م",
+    "tax_rate": 0.05
+  }
+}

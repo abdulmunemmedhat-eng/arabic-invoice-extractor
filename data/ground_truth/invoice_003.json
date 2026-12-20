@@ -1,0 +1,47 @@
+{
+  "invoice_number": "1003",
+  "invoice_date": "2026-02-04",
+  "vendor_name": "شركة الإسكندرية للمعدات",
+  "vendor_tax_id": "275-618-449",
+  "customer_name": "شركة الدلتا للأغذية",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "طباعة كتالوج ٦٤ صفحة - ورق مصقول - ١٠٠ نسخة",
+      "quantity": 9,
+      "unit_price": 3200.0,
+      "line_total": 28800.0
+    },
+    {
+      "description": "جهاز عرض بيانات دقة فل اتش دي - ٣٢٠٠ لومن",
+      "quantity": 3,
+      "unit_price": 8900.0,
+      "line_total": 26700.0
+    },
+    {
+      "description": "خدمة تركيب وتشغيل تركيب أجهزة الشبكة والتوصيلات",
+      "quantity": 5,
+      "unit_price": 950.0,
+      "line_total": 4750.0
+    }
+  ],
+  "subtotal": 60250.0,
+  "tax_rate": 0.05,
+  "tax_amount": 3012.5,
+  "total": 63262.5,
+  "printed": {
+    "invoice_number": "1003",
+    "date": "04.02.2026",
+    "due_date": "19.02.2026",
+    "subtotal": "60,250.00",
+    "tax_amount": "3,012.50",
+    "total": "63,262.50 ج.م",
+    "tax_rate": "5%"
+  },
+  "style": {
+    "arabic_digits": false,
+    "date_format": "dmy_dots",
+    "currency_label": "ج.م",
+    "tax_rate": 0.05
+  }
+}

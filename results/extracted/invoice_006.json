@@ -1,0 +1,44 @@
+{
+  "invoice_number": "1006",
+  "invoice_date": "2026-02-28",
+  "vendor_name": "شركة الفيوم للأخشاب",
+  "vendor_tax_id": "362-778-415",
+  "customer_name": "شركة الدلتا للأغذية",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "ملفات أرشفة كرتون مقوى - 10 ملفات - مقاس A4",
+      "quantity": 6.0,
+      "unit_price": 120.0,
+      "line_total": 720.0
+    },
+    {
+      "description": "لوحة مفاتيح ميكانيكية تخطيط عربي إنجليزي - إضاءة خلفية",
+      "quantity": 1.0,
+      "unit_price": 890.0,
+      "line_total": 890.0
+    },
+    {
+      "description": "خدمة استضافة سنوية باقة أعمال - 12 شهر",
+      "quantity": 12.0,
+      "unit_price": 2400.0,
+      "line_total": 28800.0
+    },
+    {
+      "description": "دباسة مكتبية معدن - تدبس 25 ورقة",
+      "quantity": 12.0,
+      "unit_price": 78.0,
+      "line_total": 936.0
+    },
+    {
+      "description": "شاحن متعدد المنافذ 4 منافذ - 60 واط",
+      "quantity": 4.0,
+      "unit_price": 420.0,
+      "line_total": 1680.0
+    }
+  ],
+  "subtotal": 33026.0,
+  "tax_rate": 0.14,
+  "tax_amount": 4623.64,
+  "total": 37649.64
+}

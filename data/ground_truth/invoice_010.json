@@ -1,0 +1,47 @@
+{
+  "invoice_number": "1010",
+  "invoice_date": "2026-04-05",
+  "vendor_name": "مؤسسة الدلتا التجارية",
+  "vendor_tax_id": "512-330-946",
+  "customer_name": "مؤسسة العروبة للطباعة",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "أقلام حبر جاف علبة ١٢ قلم - أزرق",
+      "quantity": 7,
+      "unit_price": 55.0,
+      "line_total": 385.0
+    },
+    {
+      "description": "ورق طباعة A4 عبوة ٥٠٠ ورقة - ٨٠ جم",
+      "quantity": 2,
+      "unit_price": 185.0,
+      "line_total": 370.0
+    },
+    {
+      "description": "سبورة مغناطيسية مقاس ١٢٠ في ٩٠ سم مع حامل",
+      "quantity": 10,
+      "unit_price": 1350.0,
+      "line_total": 13500.0
+    }
+  ],
+  "subtotal": 14255.0,
+  "tax_rate": 0.14,
+  "tax_amount": 1995.7,
+  "total": 16250.7,
+  "printed": {
+    "invoice_number": "١٠١٠",
+    "date": "٥ أبريل ٢٠٢٦",
+    "due_date": "٢٠ أبريل ٢٠٢٦",
+    "subtotal": "١٤٬٢٥٥٫٠٠",
+    "tax_amount": "١٬٩٩٥٫٧٠",
+    "total": "١٦٬٢٥٠٫٧٠ EGP",
+    "tax_rate": "١٤%"
+  },
+  "style": {
+    "arabic_digits": true,
+    "date_format": "arabic_month",
+    "currency_label": "EGP",
+    "tax_rate": 0.14
+  }
+}

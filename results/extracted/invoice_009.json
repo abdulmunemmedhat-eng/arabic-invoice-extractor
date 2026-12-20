@@ -1,0 +1,26 @@
+{
+  "invoice_number": "1009",
+  "invoice_date": "2026-03-29",
+  "vendor_name": "شركة قناة السويس للتوريدات",
+  "vendor_tax_id": "981-245-730",
+  "customer_name": "مؤسسة السلام للمقاولات",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "ماوس لاسلكي وصلة يو إس بي - بطارية أيه أيه",
+      "quantity": 5.0,
+      "unit_price": 195.0,
+      "line_total": 975.0
+    },
+    {
+      "description": "طباعة كتالوج 64 صفحة - ورق مصقول - 100 نسخة",
+      "quantity": 12.0,
+      "unit_price": 3200.0,
+      "line_total": 38400.0
+    }
+  ],
+  "subtotal": 39375.0,
+  "tax_rate": 0.05,
+  "tax_amount": 1968.75,
+  "total": 41343.75
+}

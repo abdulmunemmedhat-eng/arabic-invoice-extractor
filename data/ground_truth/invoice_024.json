@@ -1,0 +1,59 @@
+{
+  "invoice_number": "1024",
+  "invoice_date": "2026-08-13",
+  "vendor_name": "شركة الأهرام للتقنية",
+  "vendor_tax_id": "204-871-663",
+  "customer_name": "شركة المستقبل للتعليم",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "خدمة صيانة دورية زيارة شهرية لمدة ٦ أشهر",
+      "quantity": 11,
+      "unit_price": 1800.0,
+      "line_total": 19800.0
+    },
+    {
+      "description": "كرتون تغليف مقاس ٤٠ في ٣٠ في ٣٠ سم - ٢٥ قطعة",
+      "quantity": 11,
+      "unit_price": 260.0,
+      "line_total": 2860.0
+    },
+    {
+      "description": "دفتر ملاحظات غلاف جلد - ٢٠٠ صفحة",
+      "quantity": 10,
+      "unit_price": 65.0,
+      "line_total": 650.0
+    },
+    {
+      "description": "جهاز عرض بيانات دقة فل اتش دي - ٣٢٠٠ لومن",
+      "quantity": 11,
+      "unit_price": 8900.0,
+      "line_total": 97900.0
+    },
+    {
+      "description": "خدمة استضافة سنوية باقة أعمال - ١٢ شهر",
+      "quantity": 10,
+      "unit_price": 2400.0,
+      "line_total": 24000.0
+    }
+  ],
+  "subtotal": 145210.0,
+  "tax_rate": 0.14,
+  "tax_amount": 20329.4,
+  "total": 165539.4,
+  "printed": {
+    "invoice_number": "١٠٢٤",
+    "date": "٢٠٢٦-٠٨-١٣",
+    "due_date": "٢٠٢٦-٠٨-٢٨",
+    "subtotal": "١٤٥٬٢١٠٫٠٠",
+    "tax_amount": "٢٠٬٣٢٩٫٤٠",
+    "total": "١٦٥٬٥٣٩٫٤٠ ج.م",
+    "tax_rate": "١٤%"
+  },
+  "style": {
+    "arabic_digits": true,
+    "date_format": "iso",
+    "currency_label": "ج.م",
+    "tax_rate": 0.14
+  }
+}

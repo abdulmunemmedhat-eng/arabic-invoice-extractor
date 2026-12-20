@@ -1,0 +1,53 @@
+{
+  "invoice_number": "1022",
+  "invoice_date": "2026-07-24",
+  "vendor_name": "مؤسسة الدلتا التجارية",
+  "vendor_tax_id": "512-330-946",
+  "customer_name": "شركة البحر الأحمر للسياحة",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "كرتون تغليف مقاس ٤٠ في ٣٠ في ٣٠ سم - ٢٥ قطعة",
+      "quantity": 2,
+      "unit_price": 260.0,
+      "line_total": 520.0
+    },
+    {
+      "description": "ملفات أرشفة كرتون مقوى - ١٠ ملفات - مقاس A4",
+      "quantity": 10,
+      "unit_price": 120.0,
+      "line_total": 1200.0
+    },
+    {
+      "description": "حبر نافث للطابعات خرطوشة ألوان ثلاثية - ٤٠٠ صفحة",
+      "quantity": 1,
+      "unit_price": 410.0,
+      "line_total": 410.0
+    },
+    {
+      "description": "ورق طباعة A4 عبوة ٥٠٠ ورقة - ٨٠ جم",
+      "quantity": 3,
+      "unit_price": 185.0,
+      "line_total": 555.0
+    }
+  ],
+  "subtotal": 2685.0,
+  "tax_rate": 0.14,
+  "tax_amount": 375.9,
+  "total": 3060.9,
+  "printed": {
+    "invoice_number": "١٠٢٢",
+    "date": "٢٤ يوليو ٢٠٢٦",
+    "due_date": "٨ أغسطس ٢٠٢٦",
+    "subtotal": "٢٬٦٨٥٫٠٠",
+    "tax_amount": "٣٧٥٫٩٠",
+    "total": "٣٬٠٦٠٫٩٠ EGP",
+    "tax_rate": "١٤%"
+  },
+  "style": {
+    "arabic_digits": true,
+    "date_format": "arabic_month",
+    "currency_label": "EGP",
+    "tax_rate": 0.14
+  }
+}

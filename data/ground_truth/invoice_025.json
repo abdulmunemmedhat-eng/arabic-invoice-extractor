@@ -1,0 +1,53 @@
+{
+  "invoice_number": "1025",
+  "invoice_date": "2026-08-19",
+  "vendor_name": "مؤسسة وادي النيل للطباعة",
+  "vendor_tax_id": "618-244-357",
+  "customer_name": "مؤسسة العروبة للطباعة",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "كرسي مكتبي دوّار ظهر شبكي - مسند ذراعين",
+      "quantity": 7,
+      "unit_price": 2350.0,
+      "line_total": 16450.0
+    },
+    {
+      "description": "مكتب خشبي ١٦٠ × ٨٠ سم - لون بني",
+      "quantity": 3,
+      "unit_price": 4100.0,
+      "line_total": 12300.0
+    },
+    {
+      "description": "لوحة مفاتيح ميكانيكية تخطيط عربي إنجليزي - إضاءة خلفية",
+      "quantity": 12,
+      "unit_price": 890.0,
+      "line_total": 10680.0
+    },
+    {
+      "description": "أقلام حبر جاف علبة ١٢ قلم - أزرق",
+      "quantity": 3,
+      "unit_price": 55.0,
+      "line_total": 165.0
+    }
+  ],
+  "subtotal": 39595.0,
+  "tax_rate": 0.05,
+  "tax_amount": 1979.75,
+  "total": 41574.75,
+  "printed": {
+    "invoice_number": "1025",
+    "date": "19/08/2026",
+    "due_date": "03/09/2026",
+    "subtotal": "39,595.00",
+    "tax_amount": "1,979.75",
+    "total": "41,574.75 EGP",
+    "tax_rate": "5%"
+  },
+  "style": {
+    "arabic_digits": false,
+    "date_format": "dmy",
+    "currency_label": "EGP",
+    "tax_rate": 0.05
+  }
+}

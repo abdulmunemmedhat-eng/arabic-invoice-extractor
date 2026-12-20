@@ -1,0 +1,32 @@
+{
+  "invoice_number": "1027",
+  "invoice_date": "2026-09-07",
+  "vendor_name": "شركة القاهرة الحديثة للأثاث",
+  "vendor_tax_id": "409-566-173",
+  "customer_name": "شركة المستقبل للتعليم",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "شاشة 24 بوصة دقة 1920 في 1080 - منفذ إتش دي إم آي",
+      "quantity": 11.0,
+      "unit_price": 3250.0,
+      "line_total": 35750.0
+    },
+    {
+      "description": "كرتون تغليف مقاس 40 في 30 في 30 سم - 25 قطعة",
+      "quantity": 9.0,
+      "unit_price": 260.0,
+      "line_total": 2340.0
+    },
+    {
+      "description": "ماوس لاسلكي وصلة يو إس بي - بطارية أيه أيه",
+      "quantity": 2.0,
+      "unit_price": 195.0,
+      "line_total": 390.0
+    }
+  ],
+  "subtotal": 38480.0,
+  "tax_rate": 0.05,
+  "tax_amount": 1924.0,
+  "total": 40404.0
+}

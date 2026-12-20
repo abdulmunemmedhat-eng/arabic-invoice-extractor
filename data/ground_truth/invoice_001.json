@@ -1,0 +1,41 @@
+{
+  "invoice_number": "1001",
+  "invoice_date": "2026-01-14",
+  "vendor_name": "مؤسسة وادي النيل للطباعة",
+  "vendor_tax_id": "618-244-357",
+  "customer_name": "مؤسسة السلام للمقاولات",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "شاحن متعدد المنافذ ٤ منافذ - ٦٠ واط",
+      "quantity": 7,
+      "unit_price": 420.0,
+      "line_total": 2940.0
+    },
+    {
+      "description": "حبر نافث للطابعات خرطوشة ألوان ثلاثية - ٤٠٠ صفحة",
+      "quantity": 11,
+      "unit_price": 410.0,
+      "line_total": 4510.0
+    }
+  ],
+  "subtotal": 7450.0,
+  "tax_rate": 0.05,
+  "tax_amount": 372.5,
+  "total": 7822.5,
+  "printed": {
+    "invoice_number": "1001",
+    "date": "14/01/2026",
+    "due_date": "29/01/2026",
+    "subtotal": "7,450.00",
+    "tax_amount": "372.50",
+    "total": "7,822.50 EGP",
+    "tax_rate": "5%"
+  },
+  "style": {
+    "arabic_digits": false,
+    "date_format": "dmy",
+    "currency_label": "EGP",
+    "tax_rate": 0.05
+  }
+}

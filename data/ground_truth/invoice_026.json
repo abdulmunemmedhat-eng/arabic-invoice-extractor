@@ -1,0 +1,47 @@
+{
+  "invoice_number": "1026",
+  "invoice_date": "2026-08-29",
+  "vendor_name": "شركة القاهرة الحديثة للأثاث",
+  "vendor_tax_id": "409-566-173",
+  "customer_name": "مؤسسة العروبة للطباعة",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "كرسي مكتبي دوّار ظهر شبكي - مسند ذراعين",
+      "quantity": 2,
+      "unit_price": 2350.0,
+      "line_total": 4700.0
+    },
+    {
+      "description": "سبورة مغناطيسية مقاس ١٢٠ في ٩٠ سم مع حامل",
+      "quantity": 10,
+      "unit_price": 1350.0,
+      "line_total": 13500.0
+    },
+    {
+      "description": "دباسة مكتبية معدن - تدبس ٢٥ ورقة",
+      "quantity": 12,
+      "unit_price": 78.0,
+      "line_total": 936.0
+    }
+  ],
+  "subtotal": 19136.0,
+  "tax_rate": 0.14,
+  "tax_amount": 2679.04,
+  "total": 21815.04,
+  "printed": {
+    "invoice_number": "١٠٢٦",
+    "date": "٢٩ أغسطس ٢٠٢٦",
+    "due_date": "١٣ سبتمبر ٢٠٢٦",
+    "subtotal": "١٩٬١٣٦٫٠٠",
+    "tax_amount": "٢٬٦٧٩٫٠٤",
+    "total": "٢١٬٨١٥٫٠٤ جنيه مصري",
+    "tax_rate": "١٤%"
+  },
+  "style": {
+    "arabic_digits": true,
+    "date_format": "arabic_month",
+    "currency_label": "جنيه مصري",
+    "tax_rate": 0.14
+  }
+}

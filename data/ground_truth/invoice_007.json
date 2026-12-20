@@ -1,0 +1,59 @@
+{
+  "invoice_number": "1007",
+  "invoice_date": "2026-03-12",
+  "vendor_name": "مؤسسة الصعيد للتوزيع",
+  "vendor_tax_id": "547-923-806",
+  "customer_name": "شركة البحر الأحمر للسياحة",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "دباسة مكتبية معدن - تدبس ٢٥ ورقة",
+      "quantity": 12,
+      "unit_price": 78.0,
+      "line_total": 936.0
+    },
+    {
+      "description": "أقلام حبر جاف علبة ١٢ قلم - أزرق",
+      "quantity": 6,
+      "unit_price": 55.0,
+      "line_total": 330.0
+    },
+    {
+      "description": "طباعة كتالوج ٦٤ صفحة - ورق مصقول - ١٠٠ نسخة",
+      "quantity": 12,
+      "unit_price": 3200.0,
+      "line_total": 38400.0
+    },
+    {
+      "description": "شاشة ٢٤ بوصة دقة ١٩٢٠ في ١٠٨٠ - منفذ إتش دي إم آي",
+      "quantity": 7,
+      "unit_price": 3250.0,
+      "line_total": 22750.0
+    },
+    {
+      "description": "جهاز عرض بيانات دقة فل اتش دي - ٣٢٠٠ لومن",
+      "quantity": 4,
+      "unit_price": 8900.0,
+      "line_total": 35600.0
+    }
+  ],
+  "subtotal": 98016.0,
+  "tax_rate": 0.05,
+  "tax_amount": 4900.8,
+  "total": 102916.8,
+  "printed": {
+    "invoice_number": "1007",
+    "date": "12.03.2026",
+    "due_date": "27.03.2026",
+    "subtotal": "98,016.00",
+    "tax_amount": "4,900.80",
+    "total": "102,916.80 EGP",
+    "tax_rate": "5%"
+  },
+  "style": {
+    "arabic_digits": false,
+    "date_format": "dmy_dots",
+    "currency_label": "EGP",
+    "tax_rate": 0.05
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "invoice_number": "1019",
+  "invoice_date": "2026-06-26",
+  "vendor_name": "شركة قناة السويس للتوريدات",
+  "vendor_tax_id": "981-245-730",
+  "customer_name": "شركة المستقبل للتعليم",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "مكتب خشبي ١٦٠ × ٨٠ سم - لون بني",
+      "quantity": 3,
+      "unit_price": 4100.0,
+      "line_total": 12300.0
+    },
+    {
+      "description": "مضخم شبكة ٨ منافذ - سرعة ١ جيجابت",
+      "quantity": 12,
+      "unit_price": 275.0,
+      "line_total": 3300.0
+    },
+    {
+      "description": "سبورة مغناطيسية مقاس ١٢٠ في ٩٠ سم مع حامل",
+      "quantity": 4,
+      "unit_price": 1350.0,
+      "line_total": 5400.0
+    }
+  ],
+  "subtotal": 21000.0,
+  "tax_rate": 0.05,
+  "tax_amount": 1050.0,
+  "total": 22050.0,
+  "printed": {
+    "invoice_number": "1019",
+    "date": "26.06.2026",
+    "due_date": "11.07.2026",
+    "subtotal": "21,000.00",
+    "tax_amount": "1,050.00",
+    "total": "22,050.00 EGP",
+    "tax_rate": "5%"
+  },
+  "style": {
+    "arabic_digits": false,
+    "date_format": "dmy_dots",
+    "currency_label": "EGP",
+    "tax_rate": 0.05
+  }
+}

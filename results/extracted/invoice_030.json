@@ -1,0 +1,32 @@
+{
+  "invoice_number": "1030",
+  "invoice_date": "2026-10-06",
+  "vendor_name": "مؤسسة الصعيد للتوزيع",
+  "vendor_tax_id": "547-923-806",
+  "customer_name": "شركة البحر الأحمر للسياحة",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "لوحة مفاتيح ميكانيكية تخطيط عربي إنجليزي - إضاءة خلفية",
+      "quantity": 1.0,
+      "unit_price": 890.0,
+      "line_total": 890.0
+    },
+    {
+      "description": "كرتون تغليف مقاس 40 في 30 في 30 سم - 25 قطعة",
+      "quantity": 7.0,
+      "unit_price": 260.0,
+      "line_total": 1820.0
+    },
+    {
+      "description": "مكتب خشبي 160 × 80 سم - لون بني",
+      "quantity": 11.0,
+      "unit_price": 4100.0,
+      "line_total": 45100.0
+    }
+  ],
+  "subtotal": 47810.0,
+  "tax_rate": 0.14,
+  "tax_amount": 6693.4,
+  "total": 54503.4
+}

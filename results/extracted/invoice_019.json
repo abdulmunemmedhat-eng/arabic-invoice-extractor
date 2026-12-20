@@ -1,0 +1,32 @@
+{
+  "invoice_number": "1019",
+  "invoice_date": "2026-06-26",
+  "vendor_name": "شركة قناة السويس للتوريدات",
+  "vendor_tax_id": "981-245-730",
+  "customer_name": "شركة المستقبل للتعليم",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "مكتب خشبي 160 × 80 سم - لون بني",
+      "quantity": 3.0,
+      "unit_price": 4100.0,
+      "line_total": 12300.0
+    },
+    {
+      "description": "مضخم شبكة 8 منافذ - سرعة 1 جيجابت",
+      "quantity": 12.0,
+      "unit_price": 275.0,
+      "line_total": 3300.0
+    },
+    {
+      "description": "سبورة مغناطيسية مقاس 120 في 90 سم مع حامل",
+      "quantity": 4.0,
+      "unit_price": 1350.0,
+      "line_total": 5400.0
+    }
+  ],
+  "subtotal": 21000.0,
+  "tax_rate": 0.05,
+  "tax_amount": 1050.0,
+  "total": 22050.0
+}

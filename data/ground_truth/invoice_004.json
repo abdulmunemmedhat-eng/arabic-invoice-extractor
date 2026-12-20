@@ -1,0 +1,41 @@
+{
+  "invoice_number": "1004",
+  "invoice_date": "2026-02-12",
+  "vendor_name": "شركة النور للتجارة العامة",
+  "vendor_tax_id": "836-107-592",
+  "customer_name": "مؤسسة العروبة للطباعة",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "ماوس لاسلكي وصلة يو إس بي - بطارية أيه أيه",
+      "quantity": 8,
+      "unit_price": 195.0,
+      "line_total": 1560.0
+    },
+    {
+      "description": "خدمة استضافة سنوية باقة أعمال - ١٢ شهر",
+      "quantity": 7,
+      "unit_price": 2400.0,
+      "line_total": 16800.0
+    }
+  ],
+  "subtotal": 18360.0,
+  "tax_rate": 0.14,
+  "tax_amount": 2570.4,
+  "total": 20930.4,
+  "printed": {
+    "invoice_number": "١٠٠٤",
+    "date": "٢٠٢٦-٠٢-١٢",
+    "due_date": "٢٠٢٦-٠٢-٢٧",
+    "subtotal": "١٨٬٣٦٠٫٠٠",
+    "tax_amount": "٢٬٥٧٠٫٤٠",
+    "total": "٢٠٬٩٣٠٫٤٠ EGP",
+    "tax_rate": "١٤%"
+  },
+  "style": {
+    "arabic_digits": true,
+    "date_format": "iso",
+    "currency_label": "EGP",
+    "tax_rate": 0.14
+  }
+}

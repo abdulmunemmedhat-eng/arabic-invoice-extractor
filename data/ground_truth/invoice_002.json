@@ -1,0 +1,53 @@
+{
+  "invoice_number": "1002",
+  "invoice_date": "2026-01-25",
+  "vendor_name": "شركة سيناء للخدمات الهندسية",
+  "vendor_tax_id": "731-905-228",
+  "customer_name": "مؤسسة العروبة للطباعة",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "دفتر ملاحظات غلاف جلد - ٢٠٠ صفحة",
+      "quantity": 1,
+      "unit_price": 65.0,
+      "line_total": 65.0
+    },
+    {
+      "description": "خدمة صيانة دورية زيارة شهرية لمدة ٦ أشهر",
+      "quantity": 4,
+      "unit_price": 1800.0,
+      "line_total": 7200.0
+    },
+    {
+      "description": "لوحة مفاتيح ميكانيكية تخطيط عربي إنجليزي - إضاءة خلفية",
+      "quantity": 5,
+      "unit_price": 890.0,
+      "line_total": 4450.0
+    },
+    {
+      "description": "خدمة استضافة سنوية باقة أعمال - ١٢ شهر",
+      "quantity": 10,
+      "unit_price": 2400.0,
+      "line_total": 24000.0
+    }
+  ],
+  "subtotal": 35715.0,
+  "tax_rate": 0.14,
+  "tax_amount": 5000.1,
+  "total": 40715.1,
+  "printed": {
+    "invoice_number": "١٠٠٢",
+    "date": "٢٥ يناير ٢٠٢٦",
+    "due_date": "٩ فبراير ٢٠٢٦",
+    "subtotal": "٣٥٬٧١٥٫٠٠",
+    "tax_amount": "٥٬٠٠٠٫١٠",
+    "total": "٤٠٬٧١٥٫١٠ جنيه مصري",
+    "tax_rate": "١٤%"
+  },
+  "style": {
+    "arabic_digits": true,
+    "date_format": "arabic_month",
+    "currency_label": "جنيه مصري",
+    "tax_rate": 0.14
+  }
+}

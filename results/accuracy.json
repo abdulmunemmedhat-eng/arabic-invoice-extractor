@@ -1,0 +1,424 @@
+{
+  "invoices": 30,
+  "invoices_fully_correct": 30,
+  "fields": {
+    "invoice_number": {
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0,
+      "f1": 1.0
+    },
+    "invoice_date": {
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0,
+      "f1": 1.0
+    },
+    "vendor_name": {
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0,
+      "f1": 1.0
+    },
+    "vendor_tax_id": {
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0,
+      "f1": 1.0
+    },
+    "customer_name": {
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0,
+      "f1": 1.0
+    },
+    "currency": {
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0,
+      "f1": 1.0
+    },
+    "subtotal": {
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0,
+      "f1": 1.0
+    },
+    "tax_amount": {
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0,
+      "f1": 1.0
+    },
+    "total": {
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0,
+      "f1": 1.0
+    }
+  },
+  "items": {
+    "rows": 111,
+    "rows_exact": 111,
+    "fields": {
+      "description": {
+        "correct": 111,
+        "total": 111,
+        "accuracy": 1.0,
+        "f1": 1.0
+      },
+      "quantity": {
+        "correct": 111,
+        "total": 111,
+        "accuracy": 1.0,
+        "f1": 1.0
+      },
+      "unit_price": {
+        "correct": 111,
+        "total": 111,
+        "accuracy": 1.0,
+        "f1": 1.0
+      },
+      "line_total": {
+        "correct": 111,
+        "total": 111,
+        "accuracy": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "per_invoice": [
+    {
+      "file": "invoice_001.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_002.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_003.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_004.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_005.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_006.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_007.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_008.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_009.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_010.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_011.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_012.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_013.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_014.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_015.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_016.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_017.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_018.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_019.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_020.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_021.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_022.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_023.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_024.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_025.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_026.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_027.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_028.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_029.pdf",
+      "all_fields_correct": true
+    },
+    {
+      "file": "invoice_030.pdf",
+      "all_fields_correct": true
+    }
+  ],
+  "baseline": {
+    "invoices": 30,
+    "invoices_fully_correct": 0,
+    "fields": {
+      "invoice_number": {
+        "correct": 30,
+        "total": 30,
+        "accuracy": 1.0,
+        "f1": 1.0
+      },
+      "invoice_date": {
+        "correct": 15,
+        "total": 30,
+        "accuracy": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "vendor_name": {
+        "correct": 0,
+        "total": 30,
+        "accuracy": 0.0,
+        "f1": 0.0
+      },
+      "vendor_tax_id": {
+        "correct": 15,
+        "total": 30,
+        "accuracy": 0.5,
+        "f1": 1.0
+      },
+      "customer_name": {
+        "correct": 0,
+        "total": 30,
+        "accuracy": 0.0,
+        "f1": 0.0
+      },
+      "currency": {
+        "correct": 10,
+        "total": 30,
+        "accuracy": 0.3333333333333333,
+        "f1": 0.5
+      },
+      "subtotal": {
+        "correct": 0,
+        "total": 30,
+        "accuracy": 0.0,
+        "f1": 0.0
+      },
+      "tax_amount": {
+        "correct": 0,
+        "total": 30,
+        "accuracy": 0.0,
+        "f1": 0.0
+      },
+      "total": {
+        "correct": 0,
+        "total": 30,
+        "accuracy": 0.0,
+        "f1": 0.0
+      }
+    },
+    "items": {
+      "rows": 111,
+      "rows_exact": 0,
+      "fields": {
+        "description": {
+          "correct": 0,
+          "total": 111,
+          "accuracy": 0.0,
+          "f1": 0.0
+        },
+        "quantity": {
+          "correct": 0,
+          "total": 111,
+          "accuracy": 0.0,
+          "f1": 0.0
+        },
+        "unit_price": {
+          "correct": 0,
+          "total": 111,
+          "accuracy": 0.0,
+          "f1": 0.0
+        },
+        "line_total": {
+          "correct": 0,
+          "total": 111,
+          "accuracy": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "per_invoice": [
+      {
+        "file": "invoice_001.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_002.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_003.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_004.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_005.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_006.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_007.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_008.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_009.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_010.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_011.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_012.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_013.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_014.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_015.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_016.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_017.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_018.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_019.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_020.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_021.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_022.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_023.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_024.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_025.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_026.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_027.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_028.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_029.pdf",
+        "all_fields_correct": false
+      },
+      {
+        "file": "invoice_030.pdf",
+        "all_fields_correct": false
+      }
+    ]
+  }
+}

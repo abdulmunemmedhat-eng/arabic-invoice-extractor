@@ -1,0 +1,10 @@
+# Core pipeline (generator + extractor + scoring)
+reportlab>=3.6,<5
+pdfplumber>=0.11
+arabic-reshaper>=3.0
+python-bidi>=0.4
+
+# Optional: the OCR path (invoice_extractor/ocr.py) and the asset script.
+# The project runs fine without them.
+#   pip install pytesseract            (plus a Tesseract install with `ara`)
+#   pip install matplotlib             (only for tools/make_assets.py)

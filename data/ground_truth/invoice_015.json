@@ -1,0 +1,47 @@
+{
+  "invoice_number": "1015",
+  "invoice_date": "2026-05-20",
+  "vendor_name": "شركة الإسكندرية للمعدات",
+  "vendor_tax_id": "275-618-449",
+  "customer_name": "شركة النيل للاستشارات الهندسية",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "بطاقة ذاكرة ٦٤ جيجابايت - كلاس ١٠",
+      "quantity": 9,
+      "unit_price": 310.0,
+      "line_total": 2790.0
+    },
+    {
+      "description": "ملفات أرشفة كرتون مقوى - ١٠ ملفات - مقاس A4",
+      "quantity": 3,
+      "unit_price": 120.0,
+      "line_total": 360.0
+    },
+    {
+      "description": "كرسي مكتبي دوّار ظهر شبكي - مسند ذراعين",
+      "quantity": 5,
+      "unit_price": 2350.0,
+      "line_total": 11750.0
+    }
+  ],
+  "subtotal": 14900.0,
+  "tax_rate": 0.05,
+  "tax_amount": 745.0,
+  "total": 15645.0,
+  "printed": {
+    "invoice_number": "1015",
+    "date": "20.05.2026",
+    "due_date": "04.06.2026",
+    "subtotal": "14,900.00",
+    "tax_amount": "745.00",
+    "total": "15,645.00 ج.م",
+    "tax_rate": "5%"
+  },
+  "style": {
+    "arabic_digits": false,
+    "date_format": "dmy_dots",
+    "currency_label": "ج.م",
+    "tax_rate": 0.05
+  }
+}

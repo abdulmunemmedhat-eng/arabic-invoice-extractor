@@ -1,0 +1,59 @@
+{
+  "invoice_number": "1029",
+  "invoice_date": "2026-09-24",
+  "vendor_name": "شركة النور للتجارة العامة",
+  "vendor_tax_id": "836-107-592",
+  "customer_name": "مؤسسة الأمل التجارية",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "مكتب خشبي ١٦٠ × ٨٠ سم - لون بني",
+      "quantity": 6,
+      "unit_price": 4100.0,
+      "line_total": 24600.0
+    },
+    {
+      "description": "كرسي مكتبي دوّار ظهر شبكي - مسند ذراعين",
+      "quantity": 12,
+      "unit_price": 2350.0,
+      "line_total": 28200.0
+    },
+    {
+      "description": "دباسة مكتبية معدن - تدبس ٢٥ ورقة",
+      "quantity": 12,
+      "unit_price": 78.0,
+      "line_total": 936.0
+    },
+    {
+      "description": "لوحة مفاتيح ميكانيكية تخطيط عربي إنجليزي - إضاءة خلفية",
+      "quantity": 10,
+      "unit_price": 890.0,
+      "line_total": 8900.0
+    },
+    {
+      "description": "كابل شبكة كات ٦ طول ٣ متر - مجدول",
+      "quantity": 8,
+      "unit_price": 45.0,
+      "line_total": 360.0
+    }
+  ],
+  "subtotal": 62996.0,
+  "tax_rate": 0.05,
+  "tax_amount": 3149.8,
+  "total": 66145.8,
+  "printed": {
+    "invoice_number": "1029",
+    "date": "24/09/2026",
+    "due_date": "09/10/2026",
+    "subtotal": "62,996.00",
+    "tax_amount": "3,149.80",
+    "total": "66,145.80 جنيه مصري",
+    "tax_rate": "5%"
+  },
+  "style": {
+    "arabic_digits": false,
+    "date_format": "dmy",
+    "currency_label": "جنيه مصري",
+    "tax_rate": 0.05
+  }
+}

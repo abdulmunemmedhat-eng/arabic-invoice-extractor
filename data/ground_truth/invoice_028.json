@@ -1,0 +1,53 @@
+{
+  "invoice_number": "1028",
+  "invoice_date": "2026-09-15",
+  "vendor_name": "مؤسسة وادي النيل للطباعة",
+  "vendor_tax_id": "618-244-357",
+  "customer_name": "مؤسسة العروبة للطباعة",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "أقلام حبر جاف علبة ١٢ قلم - أزرق",
+      "quantity": 6,
+      "unit_price": 55.0,
+      "line_total": 330.0
+    },
+    {
+      "description": "كرتون تغليف مقاس ٤٠ في ٣٠ في ٣٠ سم - ٢٥ قطعة",
+      "quantity": 3,
+      "unit_price": 260.0,
+      "line_total": 780.0
+    },
+    {
+      "description": "ملفات أرشفة كرتون مقوى - ١٠ ملفات - مقاس A4",
+      "quantity": 9,
+      "unit_price": 120.0,
+      "line_total": 1080.0
+    },
+    {
+      "description": "شاشة ٢٤ بوصة دقة ١٩٢٠ في ١٠٨٠ - منفذ إتش دي إم آي",
+      "quantity": 4,
+      "unit_price": 3250.0,
+      "line_total": 13000.0
+    }
+  ],
+  "subtotal": 15190.0,
+  "tax_rate": 0.14,
+  "tax_amount": 2126.6,
+  "total": 17316.6,
+  "printed": {
+    "invoice_number": "١٠٢٨",
+    "date": "٢٠٢٦-٠٩-١٥",
+    "due_date": "٢٠٢٦-٠٩-٣٠",
+    "subtotal": "١٥٬١٩٠٫٠٠",
+    "tax_amount": "٢٬١٢٦٫٦٠",
+    "total": "١٧٬٣١٦٫٦٠ EGP",
+    "tax_rate": "١٤%"
+  },
+  "style": {
+    "arabic_digits": true,
+    "date_format": "iso",
+    "currency_label": "EGP",
+    "tax_rate": 0.14
+  }
+}

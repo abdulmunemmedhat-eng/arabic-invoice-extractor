@@ -1,0 +1,44 @@
+{
+  "invoice_number": "1014",
+  "invoice_date": "2026-05-14",
+  "vendor_name": "مؤسسة وادي النيل للطباعة",
+  "vendor_tax_id": "618-244-357",
+  "customer_name": "شركة البحر الأحمر للسياحة",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "جهاز عرض بيانات دقة فل اتش دي - 3200 لومن",
+      "quantity": 1.0,
+      "unit_price": 8900.0,
+      "line_total": 8900.0
+    },
+    {
+      "description": "خدمة تركيب وتشغيل تركيب أجهزة الشبكة والتوصيلات",
+      "quantity": 12.0,
+      "unit_price": 950.0,
+      "line_total": 11400.0
+    },
+    {
+      "description": "دفتر ملاحظات غلاف جلد - 200 صفحة",
+      "quantity": 4.0,
+      "unit_price": 65.0,
+      "line_total": 260.0
+    },
+    {
+      "description": "لوحة مفاتيح ميكانيكية تخطيط عربي إنجليزي - إضاءة خلفية",
+      "quantity": 8.0,
+      "unit_price": 890.0,
+      "line_total": 7120.0
+    },
+    {
+      "description": "حبر طابعة ليزر خرطوشة سوداء متوافقة - 2000 صفحة",
+      "quantity": 2.0,
+      "unit_price": 640.0,
+      "line_total": 1280.0
+    }
+  ],
+  "subtotal": 28960.0,
+  "tax_rate": 0.14,
+  "tax_amount": 4054.4,
+  "total": 33014.4
+}

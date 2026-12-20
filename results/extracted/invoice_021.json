@@ -1,0 +1,44 @@
+{
+  "invoice_number": "1021",
+  "invoice_date": "2026-07-14",
+  "vendor_name": "شركة النيل للتوريدات المكتبية",
+  "vendor_tax_id": "300-412-587",
+  "customer_name": "مؤسسة الأمل التجارية",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "حبر طابعة ليزر خرطوشة سوداء متوافقة - 2000 صفحة",
+      "quantity": 3.0,
+      "unit_price": 640.0,
+      "line_total": 1920.0
+    },
+    {
+      "description": "سبورة مغناطيسية مقاس 120 في 90 سم مع حامل",
+      "quantity": 4.0,
+      "unit_price": 1350.0,
+      "line_total": 5400.0
+    },
+    {
+      "description": "بطاقة ذاكرة 64 جيجابايت - كلاس 10",
+      "quantity": 7.0,
+      "unit_price": 310.0,
+      "line_total": 2170.0
+    },
+    {
+      "description": "مكتب خشبي 160 × 80 سم - لون بني",
+      "quantity": 12.0,
+      "unit_price": 4100.0,
+      "line_total": 49200.0
+    },
+    {
+      "description": "مضخم شبكة 8 منافذ - سرعة 1 جيجابت",
+      "quantity": 2.0,
+      "unit_price": 275.0,
+      "line_total": 550.0
+    }
+  ],
+  "subtotal": 59240.0,
+  "tax_rate": 0.05,
+  "tax_amount": 2962.0,
+  "total": 62202.0
+}

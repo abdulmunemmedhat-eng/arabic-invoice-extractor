@@ -1,0 +1,59 @@
+{
+  "invoice_number": "1020",
+  "invoice_date": "2026-07-08",
+  "vendor_name": "شركة المنصورة للورق",
+  "vendor_tax_id": "154-690-287",
+  "customer_name": "مؤسسة العروبة للطباعة",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "مضخم شبكة ٨ منافذ - سرعة ١ جيجابت",
+      "quantity": 5,
+      "unit_price": 275.0,
+      "line_total": 1375.0
+    },
+    {
+      "description": "شاشة ٢٤ بوصة دقة ١٩٢٠ في ١٠٨٠ - منفذ إتش دي إم آي",
+      "quantity": 11,
+      "unit_price": 3250.0,
+      "line_total": 35750.0
+    },
+    {
+      "description": "مكتب خشبي ١٦٠ × ٨٠ سم - لون بني",
+      "quantity": 8,
+      "unit_price": 4100.0,
+      "line_total": 32800.0
+    },
+    {
+      "description": "ماوس لاسلكي وصلة يو إس بي - بطارية أيه أيه",
+      "quantity": 6,
+      "unit_price": 195.0,
+      "line_total": 1170.0
+    },
+    {
+      "description": "لوحة مفاتيح ميكانيكية تخطيط عربي إنجليزي - إضاءة خلفية",
+      "quantity": 12,
+      "unit_price": 890.0,
+      "line_total": 10680.0
+    }
+  ],
+  "subtotal": 81775.0,
+  "tax_rate": 0.14,
+  "tax_amount": 11448.5,
+  "total": 93223.5,
+  "printed": {
+    "invoice_number": "١٠٢٠",
+    "date": "٢٠٢٦-٠٧-٠٨",
+    "due_date": "٢٠٢٦-٠٧-٢٣",
+    "subtotal": "٨١٬٧٧٥٫٠٠",
+    "tax_amount": "١١٬٤٤٨٫٥٠",
+    "total": "٩٣٬٢٢٣٫٥٠ جنيه مصري",
+    "tax_rate": "١٤%"
+  },
+  "style": {
+    "arabic_digits": true,
+    "date_format": "iso",
+    "currency_label": "جنيه مصري",
+    "tax_rate": 0.14
+  }
+}

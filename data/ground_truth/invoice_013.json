@@ -1,0 +1,53 @@
+{
+  "invoice_number": "1013",
+  "invoice_date": "2026-05-06",
+  "vendor_name": "مؤسسة وادي النيل للطباعة",
+  "vendor_tax_id": "618-244-357",
+  "customer_name": "شركة النيل للاستشارات الهندسية",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "مضخم شبكة ٨ منافذ - سرعة ١ جيجابت",
+      "quantity": 10,
+      "unit_price": 275.0,
+      "line_total": 2750.0
+    },
+    {
+      "description": "مكبر صوت مكتبي منفذ يو إس بي - ٥ واط",
+      "quantity": 12,
+      "unit_price": 340.0,
+      "line_total": 4080.0
+    },
+    {
+      "description": "حبر نافث للطابعات خرطوشة ألوان ثلاثية - ٤٠٠ صفحة",
+      "quantity": 1,
+      "unit_price": 410.0,
+      "line_total": 410.0
+    },
+    {
+      "description": "شاحن متعدد المنافذ ٤ منافذ - ٦٠ واط",
+      "quantity": 8,
+      "unit_price": 420.0,
+      "line_total": 3360.0
+    }
+  ],
+  "subtotal": 10600.0,
+  "tax_rate": 0.05,
+  "tax_amount": 530.0,
+  "total": 11130.0,
+  "printed": {
+    "invoice_number": "1013",
+    "date": "06/05/2026",
+    "due_date": "21/05/2026",
+    "subtotal": "10,600.00",
+    "tax_amount": "530.00",
+    "total": "11,130.00 EGP",
+    "tax_rate": "5%"
+  },
+  "style": {
+    "arabic_digits": false,
+    "date_format": "dmy",
+    "currency_label": "EGP",
+    "tax_rate": 0.05
+  }
+}

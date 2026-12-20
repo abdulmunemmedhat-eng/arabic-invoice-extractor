@@ -1,0 +1,59 @@
+{
+  "invoice_number": "1021",
+  "invoice_date": "2026-07-14",
+  "vendor_name": "شركة النيل للتوريدات المكتبية",
+  "vendor_tax_id": "300-412-587",
+  "customer_name": "مؤسسة الأمل التجارية",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "حبر طابعة ليزر خرطوشة سوداء متوافقة - ٢٠٠٠ صفحة",
+      "quantity": 3,
+      "unit_price": 640.0,
+      "line_total": 1920.0
+    },
+    {
+      "description": "سبورة مغناطيسية مقاس ١٢٠ في ٩٠ سم مع حامل",
+      "quantity": 4,
+      "unit_price": 1350.0,
+      "line_total": 5400.0
+    },
+    {
+      "description": "بطاقة ذاكرة ٦٤ جيجابايت - كلاس ١٠",
+      "quantity": 7,
+      "unit_price": 310.0,
+      "line_total": 2170.0
+    },
+    {
+      "description": "مكتب خشبي ١٦٠ × ٨٠ سم - لون بني",
+      "quantity": 12,
+      "unit_price": 4100.0,
+      "line_total": 49200.0
+    },
+    {
+      "description": "مضخم شبكة ٨ منافذ - سرعة ١ جيجابت",
+      "quantity": 2,
+      "unit_price": 275.0,
+      "line_total": 550.0
+    }
+  ],
+  "subtotal": 59240.0,
+  "tax_rate": 0.05,
+  "tax_amount": 2962.0,
+  "total": 62202.0,
+  "printed": {
+    "invoice_number": "1021",
+    "date": "14/07/2026",
+    "due_date": "29/07/2026",
+    "subtotal": "59,240.00",
+    "tax_amount": "2,962.00",
+    "total": "62,202.00 ج.م",
+    "tax_rate": "5%"
+  },
+  "style": {
+    "arabic_digits": false,
+    "date_format": "dmy",
+    "currency_label": "ج.م",
+    "tax_rate": 0.05
+  }
+}

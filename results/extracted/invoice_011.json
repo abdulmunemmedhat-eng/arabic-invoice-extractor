@@ -1,0 +1,44 @@
+{
+  "invoice_number": "1011",
+  "invoice_date": "2026-04-16",
+  "vendor_name": "شركة المنصورة للورق",
+  "vendor_tax_id": "154-690-287",
+  "customer_name": "مؤسسة السلام للمقاولات",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "كابل شبكة كات 6 طول 3 متر - مجدول",
+      "quantity": 5.0,
+      "unit_price": 45.0,
+      "line_total": 225.0
+    },
+    {
+      "description": "حبر طابعة ليزر خرطوشة سوداء متوافقة - 2000 صفحة",
+      "quantity": 7.0,
+      "unit_price": 640.0,
+      "line_total": 4480.0
+    },
+    {
+      "description": "سبورة مغناطيسية مقاس 120 في 90 سم مع حامل",
+      "quantity": 5.0,
+      "unit_price": 1350.0,
+      "line_total": 6750.0
+    },
+    {
+      "description": "مكتب خشبي 160 × 80 سم - لون بني",
+      "quantity": 3.0,
+      "unit_price": 4100.0,
+      "line_total": 12300.0
+    },
+    {
+      "description": "خدمة صيانة دورية زيارة شهرية لمدة 6 أشهر",
+      "quantity": 5.0,
+      "unit_price": 1800.0,
+      "line_total": 9000.0
+    }
+  ],
+  "subtotal": 32755.0,
+  "tax_rate": 0.05,
+  "tax_amount": 1637.75,
+  "total": 34392.75
+}

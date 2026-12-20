@@ -1,0 +1,53 @@
+{
+  "invoice_number": "1005",
+  "invoice_date": "2026-02-20",
+  "vendor_name": "شركة النور للتجارة العامة",
+  "vendor_tax_id": "836-107-592",
+  "customer_name": "شركة المستقبل للتعليم",
+  "currency": "EGP",
+  "items": [
+    {
+      "description": "بطاقة ذاكرة ٦٤ جيجابايت - كلاس ١٠",
+      "quantity": 8,
+      "unit_price": 310.0,
+      "line_total": 2480.0
+    },
+    {
+      "description": "دباسة مكتبية معدن - تدبس ٢٥ ورقة",
+      "quantity": 5,
+      "unit_price": 78.0,
+      "line_total": 390.0
+    },
+    {
+      "description": "شاشة ٢٤ بوصة دقة ١٩٢٠ في ١٠٨٠ - منفذ إتش دي إم آي",
+      "quantity": 7,
+      "unit_price": 3250.0,
+      "line_total": 22750.0
+    },
+    {
+      "description": "ملفات أرشفة كرتون مقوى - ١٠ ملفات - مقاس A4",
+      "quantity": 2,
+      "unit_price": 120.0,
+      "line_total": 240.0
+    }
+  ],
+  "subtotal": 25860.0,
+  "tax_rate": 0.05,
+  "tax_amount": 1293.0,
+  "total": 27153.0,
+  "printed": {
+    "invoice_number": "1005",
+    "date": "20/02/2026",
+    "due_date": "07/03/2026",
+    "subtotal": "25,860.00",
+    "tax_amount": "1,293.00",
+    "total": "27,153.00 جنيه مصري",
+    "tax_rate": "5%"
+  },
+  "style": {
+    "arabic_digits": false,
+    "date_format": "dmy",
+    "currency_label": "جنيه مصري",
+    "tax_rate": 0.05
+  }
+}
