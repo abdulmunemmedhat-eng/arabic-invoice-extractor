@@ -97,12 +97,20 @@ def extract_invoice(pdf_path: str, text_order: str = "visual", page_index: int =
 
 
 def extract_invoice_ocr(
-    pdf_path: str, dpi: int = 300, lang: str = "ara", page_index: int = 0
+    pdf_path: str,
+    dpi: int = 300,
+    lang: str = "ara",
+    page_index: int = 0,
+    preprocess: str = "none",
 ) -> Invoice:
-    """Extract one invoice from a rasterised page (optional Tesseract path)."""
+    """Extract one invoice from a rasterised page (optional Tesseract path).
+
+    ``preprocess`` selects an image pipeline from :data:`invoice_extractor.ocr.PREPROCESS_MODES`;
+    the default ``"none"`` sends the page to Tesseract exactly as rendered.
+    """
     from .ocr import ocr_lines  # imported lazily: pytesseract is optional
 
-    lines = ocr_lines(pdf_path, dpi=dpi, lang=lang, page_index=page_index)
+    lines = ocr_lines(pdf_path, dpi=dpi, lang=lang, page_index=page_index, preprocess=preprocess)
     text_lines = [line.text for line in lines]
     segments = [segment for line in lines for segment in line.segments]
     return _assemble(text_lines, segments, [], source=f"{pdf_path} (ocr)")

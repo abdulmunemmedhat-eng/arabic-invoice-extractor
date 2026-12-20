@@ -1,60 +1,60 @@
 {
   "invoices": 30,
-  "invoices_fully_correct": 0,
+  "invoices_fully_correct": 2,
   "fields": {
     "invoice_number": {
       "correct": 5,
       "total": 30,
       "accuracy": 0.16666666666666666,
-      "f1": 0.2439024390243902
+      "f1": 0.25
     },
     "invoice_date": {
-      "correct": 15,
+      "correct": 12,
       "total": 30,
-      "accuracy": 0.5,
-      "f1": 0.6666666666666666
+      "accuracy": 0.4,
+      "f1": 0.5736434108527131
     },
     "vendor_name": {
-      "correct": 0,
+      "correct": 8,
       "total": 30,
-      "accuracy": 0.0,
-      "f1": 0.42379182156133827
+      "accuracy": 0.26666666666666666,
+      "f1": 0.38626609442060084
     },
     "vendor_tax_id": {
       "correct": 13,
       "total": 30,
       "accuracy": 0.43333333333333335,
-      "f1": 0.5369127516778524
+      "f1": 0.5571428571428572
     },
     "customer_name": {
-      "correct": 0,
+      "correct": 26,
       "total": 30,
-      "accuracy": 0.0,
-      "f1": 0.6195286195286196
+      "accuracy": 0.8666666666666667,
+      "f1": 0.9528795811518325
     },
     "currency": {
-      "correct": 23,
+      "correct": 24,
       "total": 30,
-      "accuracy": 0.7666666666666667,
-      "f1": 0.8679245283018869
+      "accuracy": 0.8,
+      "f1": 0.888888888888889
     },
     "subtotal": {
-      "correct": 1,
+      "correct": 15,
       "total": 30,
-      "accuracy": 0.03333333333333333,
-      "f1": 0.04081632653061225
+      "accuracy": 0.5,
+      "f1": 0.6122448979591837
     },
     "tax_amount": {
-      "correct": 0,
+      "correct": 13,
       "total": 30,
-      "accuracy": 0.0,
-      "f1": 0.0
+      "accuracy": 0.43333333333333335,
+      "f1": 0.4482758620689655
     },
     "total": {
-      "correct": 1,
+      "correct": 10,
       "total": 30,
-      "accuracy": 0.03333333333333333,
-      "f1": 0.03636363636363636
+      "accuracy": 0.3333333333333333,
+      "f1": 0.3636363636363636
     }
   },
   "items": {
@@ -65,25 +65,25 @@
         "correct": 0,
         "total": 111,
         "accuracy": 0.0,
-        "f1": 0.15126050420168066
+        "f1": 0.17174515235457063
       },
       "quantity": {
-        "correct": 19,
+        "correct": 29,
         "total": 111,
-        "accuracy": 0.17117117117117117,
-        "f1": 0.4335664335664335
+        "accuracy": 0.26126126126126126,
+        "f1": 0.5100671140939597
       },
       "unit_price": {
-        "correct": 4,
+        "correct": 28,
         "total": 111,
-        "accuracy": 0.036036036036036036,
-        "f1": 0.1258741258741259
+        "accuracy": 0.25225225225225223,
+        "f1": 0.5100671140939597
       },
       "line_total": {
-        "correct": 2,
+        "correct": 28,
         "total": 111,
-        "accuracy": 0.018018018018018018,
-        "f1": 0.06993006993006992
+        "accuracy": 0.25225225225225223,
+        "f1": 0.5100671140939597
       }
     }
   },
@@ -146,7 +146,7 @@
     },
     {
       "file": "invoice_015.pdf",
-      "all_fields_correct": false
+      "all_fields_correct": true
     },
     {
       "file": "invoice_016.pdf",
@@ -170,7 +170,7 @@
     },
     {
       "file": "invoice_021.pdf",
-      "all_fields_correct": false
+      "all_fields_correct": true
     },
     {
       "file": "invoice_022.pdf",

@@ -6,5 +6,6 @@ python-bidi>=0.4
 
 # Optional: the OCR path (invoice_extractor/ocr.py) and the asset script.
 # The project runs fine without them.
-#   pip install pytesseract            (plus a Tesseract install with `ara`)
+#   pip install pytesseract            (plus a Tesseract install with `ara` and `eng`)
+#   pip install opencv-python-headless (only for --ocr-preprocess)
 #   pip install matplotlib             (only for tools/make_assets.py)

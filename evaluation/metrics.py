@@ -184,7 +184,8 @@ def render_markdown(report: dict, extra_lines: list[str] | None = None) -> str:
     lines.append("")
     lines.append(
         f"Evaluated on {report['invoices']} synthetic invoices. "
-        f"{report['invoices_fully_correct']} invoices were extracted with every field correct."
+        f"{report['invoices_fully_correct']} invoices had all nine header fields correct; "
+        f"{report['items']['rows_exact']} of {report['items']['rows']} item rows were fully correct."
     )
     lines.append("")
     lines.append(

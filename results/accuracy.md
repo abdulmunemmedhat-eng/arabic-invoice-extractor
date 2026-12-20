@@ -1,6 +1,6 @@
 # Extraction accuracy
 
-Evaluated on 30 synthetic invoices. 30 invoices were extracted with every field correct.
+Evaluated on 30 synthetic invoices. 30 invoices had all nine header fields correct; 111 of 111 item rows were fully correct.
 
 `Exact match` below is normalization-aware: both values pass through `invoice_extractor.normalize.fold` before they are compared, which unifies the alef/hamza shapes (`أ إ آ` -> `ا`), `ة`/`ه` and `ى`/`ي`, maps Arabic-Indic digits to ASCII, and drops diacritics, punctuation and extra spaces. It is not a byte-for-byte comparison.
 

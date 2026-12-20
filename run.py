@@ -23,7 +23,7 @@ from invoice_extractor import (
     write_invoices_csv,
     write_items_csv,
 )
-from invoice_extractor.ocr import tesseract_status
+from invoice_extractor.ocr import PREPROCESS_MODES, tesseract_status
 
 
 def _load_ground_truth(path: Path) -> dict:
@@ -38,6 +38,13 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=2026, help="random seed (default: 2026)")
     parser.add_argument("--ocr", action="store_true", help="also score the optional OCR path")
     parser.add_argument("--ocr-limit", type=int, default=10, help="invoices to score with OCR (default: 10)")
+    parser.add_argument(
+        "--ocr-preprocess",
+        default="none",
+        choices=PREPROCESS_MODES,
+        help="image pipeline for the OCR path (default: none, the page as rendered)",
+    )
+    parser.add_argument("--ocr-lang", default="ara", help="tesseract language(s), e.g. 'ara' or 'ara+eng' (default: ara)")
     args = parser.parse_args()
 
     data_dir = Path(args.data)
@@ -78,27 +85,36 @@ def main() -> int:
     (results_dir / "accuracy.md").write_text(render_markdown(report), encoding="utf-8")
 
     if args.ocr:
-        _score_ocr(manifest, results_dir, args.ocr_limit)
+        _score_ocr(manifest, results_dir, args.ocr_limit, args.ocr_preprocess, args.ocr_lang)
 
     _print_summary(report)
     print(f"\ndone in {time.time() - started:.1f}s - see {results_dir}/accuracy.md")
     return 0
 
 
-def _score_ocr(manifest: list[dict], results_dir: Path, limit: int) -> None:
-    status = tesseract_status()
+def _score_ocr(
+    manifest: list[dict],
+    results_dir: Path,
+    limit: int,
+    preprocess: str = "none",
+    lang: str = "ara",
+) -> None:
+    status = tesseract_status(lang)
     if not status["available"]:
         print(f"      OCR skipped: {status['reason']}")
         return
     from invoice_extractor import extract_invoice_ocr
 
-    print(f"      OCR path: scoring {min(limit, len(manifest))} invoices with tesseract {status.get('version', '')}")
+    print(
+        f"      OCR path: scoring {min(limit, len(manifest))} invoices with tesseract "
+        f"{status.get('version', '')} (lang={lang}, preprocess={preprocess}, dpi=300)"
+    )
     pairs: list[tuple[dict, dict]] = []
     for entry in manifest[:limit]:
         gold = _load_ground_truth(Path(entry["ground_truth"]))
         gold["file"] = Path(entry["pdf"]).name
         try:
-            invoice = extract_invoice_ocr(entry["pdf"])
+            invoice = extract_invoice_ocr(entry["pdf"], lang=lang, preprocess=preprocess)
         except RuntimeError as error:
             print(f"      OCR skipped: {error}")
             return
@@ -107,7 +123,13 @@ def _score_ocr(manifest: list[dict], results_dir: Path, limit: int) -> None:
     (results_dir / "accuracy_ocr.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    (results_dir / "accuracy_ocr.md").write_text(render_markdown(report), encoding="utf-8")
+    config_note = [
+        f"OCR configuration: tesseract {status.get('version', '')}, language `{lang}`, "
+        f"preprocessing `{preprocess}`, 300 dpi, `--psm 6`.",
+        "The OCR line is split into segments at the field labels before parsing, "
+        "which is what keeps a value from swallowing the next block on the row.",
+    ]
+    (results_dir / "accuracy_ocr.md").write_text(render_markdown(report, config_note), encoding="utf-8")
     print(f"      OCR accuracy written to {results_dir}/accuracy_ocr.md")
 
 

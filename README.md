@@ -152,8 +152,8 @@ It takes a few seconds on a laptop CPU. Useful flags:
 ```bash
 python run.py --count 60          # a bigger dataset
 python run.py --seed 7            # a different, still reproducible dataset
-python run.py --ocr --ocr-limit 5 # also score the optional OCR path
-python -m pytest -q               # 54 passed, 1 skipped
+python run.py --ocr --ocr-limit 5 # optional OCR path, 5 invoices (README numbers use 30)
+python -m pytest -q               # 64 passed, 1 skipped
 ```
 
 Extract a single file from Python:
@@ -223,52 +223,223 @@ naive baseline fail so badly, because none of its regexes see those digits.
 ## Optional OCR path
 
 `invoice_extractor/ocr.py` rasterises the page and sends it to Tesseract. It is
-off by default and needs two extra things: `pip install pytesseract` and a
-Tesseract install with Arabic data (`tesseract-ocr-ara` on Debian/Ubuntu).
+off by default and needs `pip install pytesseract` plus a Tesseract install with
+Arabic data (`tesseract-ocr-ara` on Debian/Ubuntu); the best combination below
+also wants the `eng` data and `pip install opencv-python-headless`.
 Without them the pipeline still runs and reports *why* OCR is unavailable —
 `tesseract_status()` returns a reason string, never an exception.
 
-Measured with Tesseract 4.1.1 and the standard `ara` model, 30 invoices, 300
-dpi (the default of `extract_invoice_ocr`), by
-`python run.py --ocr --ocr-limit 30`:
+Measured with Tesseract 4.1.1 (the stock Debian `ara` and `eng` traineddata)
+at 300 dpi. The three columns below, and the trade table under them, come from
+a run of the OCR path on the committed dataset: `extract_invoice_ocr`, the same
+function `run.py --ocr` calls, on all 30 PDFs, with the flags for each column
+given below it. The committed `results/accuracy_ocr.md` and
+`results/accuracy_ocr.json` hold the `ara+eng` + Otsu column, the only column
+with a file in the repository to check it against. Not every figure in this
+section is a 30-invoice figure: the two dpi screens come from the first 10
+invoices (400 dpi) and the first 9 (600 dpi), and the `lines`-mode numbers have
+no results file in the repository behind them. The segment split described
+under point 1 is on in **all three** columns, so the 0% reference points in the
+"before" story are the previous release, which had no split at all.
 
-| Field | Normalization-aware exact match | F1 |
+| Field | Default OCR (`ara`, as rendered) | `ara+eng` | `ara+eng` + Otsu (`--ocr-preprocess otsu`) |
+| --- | --- | --- | --- |
+| `invoice_number` | 16.7% | 13.3% | **16.7%** |
+| `invoice_date` | **50.0%** | 36.7% | 40.0% |
+| `vendor_name` | **36.7%** | 36.7% | 26.7% |
+| `vendor_tax_id` | 43.3% | 43.3% | 43.3% |
+| `customer_name` | **90.0%** | **90.0%** | 86.7% |
+| `currency` | 76.7% | **86.7%** | 80.0% |
+| `subtotal` | 3.3% | 50.0% | **50.0%** |
+| `tax_amount` | 0.0% | 40.0% | **43.3%** |
+| `total` | 3.3% | 30.0% | **33.3%** |
+| items `description` | 0.0% | 0.0% | 0.0% |
+| items `quantity` | 17.1% | 9.0% | **26.1%** |
+| items `unit_price` | 3.6% | 7.2% | **25.2%** |
+| items `line_total` | 1.8% | 7.2% | **25.2%** |
+| invoices with all 9 header fields right (items not counted) | 0/30 | 3/30 | 2/30 |
+
+The last row counts the nine header fields only. The items table is scored
+separately, and no invoice has a correct items table at any setting: 0 of 111
+rows are fully right in every column above, because `description` is 0.0%
+everywhere. `ara+eng` without preprocessing reaches 3/30, one invoice more than
+the recommended setting; at 30 invoices one invoice is 3.3 points, so that is
+noise, not a ranking.
+
+### The settings are a trade, not a ladder
+
+Nothing here is a free win. Moving from `ara` to `ara+eng` buys the money
+fields and costs the date and the invoice number; adding the Otsu threshold
+buys the items table and costs the vendor name and the currency. The same
+numbers as above, with the two steps shown as deltas:
+
+| Field | `ara` | `ara+eng` | + Otsu | `ara` -> `ara+eng` | -> + Otsu |
+| --- | --- | --- | --- | --- | --- |
+| `invoice_number` | 16.7% | 13.3% | 16.7% | -3.3 | +3.3 |
+| `invoice_date` | 50.0% | 36.7% | 40.0% | -13.3 | +3.3 |
+| `vendor_name` | 36.7% | 36.7% | 26.7% | 0.0 | -10.0 |
+| `vendor_tax_id` | 43.3% | 43.3% | 43.3% | 0.0 | 0.0 |
+| `customer_name` | 90.0% | 90.0% | 86.7% | 0.0 | -3.3 |
+| `currency` | 76.7% | 86.7% | 80.0% | +10.0 | -6.7 |
+| `subtotal` | 3.3% | 50.0% | 50.0% | +46.7 | 0.0 |
+| `tax_amount` | 0.0% | 40.0% | 43.3% | +40.0 | +3.3 |
+| `total` | 3.3% | 30.0% | 33.3% | +26.7 | +3.3 |
+| items `quantity` | 17.1% | 9.0% | 26.1% | -8.1 | +17.1 |
+| items `unit_price` | 3.6% | 7.2% | 25.2% | +3.6 | +18.0 |
+| items `line_total` | 1.8% | 7.2% | 25.2% | +5.4 | +18.0 |
+
+Read a 3.3-point move as one document. The moves worth acting on are the
+header money fields (+27 to +47), the items table (+18) and the date (-13.3);
+a 10-point move on `vendor_name` is three documents, and it still leaves that
+field below 40%.
+
+Which setting to use when:
+
+| If what you need is ... | Use | Because |
 | --- | --- | --- |
-| `invoice_number` | 16.7% | 0.244 |
-| `invoice_date` | 50.0% | 0.667 |
-| `vendor_name` | 0.0% | 0.424 |
-| `vendor_tax_id` | 43.3% | 0.537 |
-| `customer_name` | 0.0% | 0.620 |
-| `currency` | 76.7% | 0.868 |
-| `subtotal` | 3.3% | 0.041 |
-| `tax_amount` | 0.0% | 0.000 |
-| `total` | 3.3% | 0.036 |
+| the header fields on a clean render, with Latin digits or a decimal point in the amounts | `ara+eng`, no preprocessing | best currency (86.7% against 80.0%), best vendor name (36.7% against 26.7%) and best customer name (90.0% against 86.7%), and 3/30 invoices with the whole header right against 2/30 (one invoice, noise on its own, see the note under the table), with no OpenCV install. The money fields are not the reason: Otsu is higher on tax (43.3% against 40.0%) and total (33.3% against 30.0%), and the subtotal is a tie at 50.0% |
+| the date or the invoice number, and the money fields are already hopeless | `ara`, no preprocessing | the date (50.0%) and the invoice number (16.7%) are highest here; the money fields are 3.3% or less either way |
+| the items table, or a page whose bands and contrast confuse Tesseract | `ara+eng` + Otsu | best items (25.2% on prices and line totals), best total (33.3%) and tax (43.3%); it costs the vendor name (-10.0) and the currency (-6.7) |
+| a full extraction and you can spend the time | none of them | the text layer, at 100% on the same documents |
 
-Across the nine header fields the spread is wide and it should be read in
-full: from 0.0% (vendor name, customer name, tax amount) up to 76.7%
-(currency), with the date at 50.0%, the tax id at 43.3%, the invoice number at
-16.7%, and both money totals at 3.3%. No line item comes out fully correct; the
-best item field is quantity at 17.1%. The exact figures move with the language
-model: the `tessdata_fast` build of `ara` gives 73.3% on currency instead of
-76.7%, so treat them as "roughly a quarter of the header fields, almost no
-money" rather than as a fixed constant.
+The recommended combination for a single run is the last column:
 
-That is the honest picture: the OCR path is a best-effort extra, not a
-production scanner. Tesseract reads the words but mangles the amounts: on
-`invoice_001` the stated subtotal `7,450.00` came back as `250.00` and the tax
-`372.50` as `370`, so both totals are wrong even though the rest of the page is
-recognisable. It loses the column structure too. The full run is in
-`results/accuracy_ocr.md`, with the same numbers in
-`results/accuracy_ocr.json`.
+```bash
+pip install pytesseract opencv-python-headless
+python run.py --ocr --ocr-limit 30 --ocr-lang ara+eng --ocr-preprocess otsu
+```
+
+Each column above is reproduced by the same command with its own flags:
+
+```bash
+python run.py --ocr --ocr-limit 30 --ocr-lang ara
+python run.py --ocr --ocr-limit 30 --ocr-lang ara+eng
+python run.py --ocr --ocr-limit 30 --ocr-lang ara+eng --ocr-preprocess otsu
+```
+
+`--ocr-limit 30` is not optional here. `run.py` defaults it to 10, so the same
+commands without the flag score the first 10 invoices and write those numbers
+over `results/accuracy_ocr.json` and `results/accuracy_ocr.md`. `run.py --ocr`
+rewrites those two files for the flags it was given, so the file in the repo
+always corresponds to one real run.
+
+**What changed by default, and what did not.** The text-layer path is
+untouched: same parsers, same defaults, 100% on the committed dataset before
+and after this work, and no OCR code is reachable from it. In the OCR path the
+language default is still `ara` and the preprocessing default is still `none`,
+so `run.py --ocr` with no flags behaves as it did before, with one exception:
+the segment split at the field labels is unconditional now, so every OCR run
+gets it whether or not anything else is set. That is a change to the OCR
+default behaviour, it is the biggest single mover in the table, and it is
+covered by `tests/test_ocr_preprocess.py`.
+
+Three separate things moved the numbers, and they are worth keeping apart:
+
+1. **The line is split into segments at the field labels.** Tesseract reads a
+   whole row of the page as one line, so `اسم العميل: مؤسسة السلام للمقاولات
+   طريقة السداد: شيك بنكي` arrived as a single string and the value parser took
+   the next block as part of the customer's name. Splitting the line at the
+   labels is the OCR stand-in for the coordinate-based segment split the text
+   path does, and it is what takes `customer_name` from 0.0% to 90.0% and
+   `vendor_name` from 0.0% to 36.7%. This gain belongs to the split and to
+   nothing else: `ara` alone with the split already reaches 90.0% on the
+   customer name, and the Otsu column is 3.3 points *lower* (86.7%) because the
+   threshold costs it. The image settings never raise that field.
+2. **The language is `ara+eng`, not `ara`.** The Arabic model alone loses Latin
+   digits and the decimal point: `7,450.00` came back as `250.00` and `2,940.00`
+   as `224000`. Adding `eng` to the mix fixes most of that (subtotal 3.3% ->
+   50.0%, tax 0.0% -> 40.0%, total 3.3% -> 30.0%). It costs the date (50.0% ->
+   36.7%) and the invoice number (16.7% -> 13.3%), which is why the flag is
+   opt-in rather than the default.
+3. **A global Otsu threshold (`--ocr-preprocess otsu`).** This mode is
+   grayscale plus one global Otsu threshold, and nothing else. It does not
+   invert the dark bands and it does not remove the table rules: those are
+   separate modes, `band` and `lines` (and `band+lines` for both), and they are
+   not part of `otsu`. What the threshold alone does is put the decimal points
+   back in the items table: `quantity` 9.0% -> 26.1%, `unit_price` 7.2% ->
+   25.2%, `line_total` 7.2% -> 25.2%, and the tax amount 40.0% -> 43.3%.
+
+The six preprocessing modes and what each one actually does, as
+`ocr.preprocess_image` implements them:
+
+| `--ocr-preprocess` | What it does |
+| --- | --- |
+| `none` | the page as rendered, unchanged |
+| `gray` | grayscale only |
+| `otsu` | grayscale, then a global Otsu threshold |
+| `lines` | grayscale, erase long horizontal and vertical rules, then the threshold |
+| `band` | grayscale, invert regions whose local background is dark (the coloured header and total bands), then the threshold |
+| `band+lines` | both of the above, then the threshold |
+
+What did not work, measured the same way:
+
+- **600 dpi is not better than 300.** On the first 9
+  invoices with `ara+eng` + Otsu, 600 dpi read 13/29 item quantities and 12/29
+  prices and line totals against 12/29 and 12/29 at 300 dpi, and one more total
+  (4/9 against 3/9). Everything else was the same or worse: customer name 6/9
+  against 7/9, vendor tax id 2/9 against 4/9, date 4/9 against 4/9. At nine
+  invoices one document is 11 points, so that is a wash rather than a win, and
+  it buys nothing for the extra pixels.
+- **400 dpi is worse than 300 on the same first 10 invoices.** It scored
+  subtotal 5/10, tax 3/10 (against 5/10 at 300 dpi), total 3/10, and on the
+  items 9/32 quantities, 9/32 prices, 8/32 line totals against 12/32 on all
+  three at 300 dpi. Higher resolution
+  does not fix a recognition problem that comes from the font and the band.
+- **Erasing the table rules on top of the threshold (`lines`) is a loss.**
+  `lines` is grayscale, rule removal and then the same global Otsu threshold,
+  so the comparison that means anything is against `otsu`, not against
+  `ara+eng` without preprocessing. Against `otsu` it is worse everywhere the two
+  differ: unit price 25.2% -> 17.1%, line total 25.2% -> 16.2%, the date
+  40.0% -> 26.7%, the invoice number 16.7% -> 6.7% and the currency 80.0% ->
+  66.7%. The 7.2% -> 17.1% on the unit price belongs to the threshold inside
+  `lines`, not to erasing the rules; the erasure itself is what costs the rest.
+  The rules are not what Tesseract was struggling with.
+- **A digit-repair layer** (Arabic thousands/decimal separators to `,` and `.`,
+  `O`/`l` to `0`/`1` inside numbers, spaces inside a number glued back) was
+  prototyped and scored exactly the same as no repair on all 30 invoices, field
+  for field. That prototype is not in the repository, so this one number cannot
+  be reproduced from the code: it is the reason the rules are not shipped, not
+  a measurement the repo can repeat. The remaining money errors are misread
+  digits (`7,450.00` -> `250.00`), which no text rule can undo.
+- **`vendor_name` stays weak (26.7%)** for a different reason: the line
+  `اسم البائع: مؤسسة وادي النيل للطباعة` is not recognised as a line, so the
+  parser falls back to the first line of the page, which holds the coloured
+  header band. That is what the `band` mode was added for, and it does not fix
+  it on its own.
+
+### How these numbers were measured, and what they do not say
+
+- **30 invoices.** One invoice is 3.3 points on a header field; one item row is
+  0.9 points on an item field (111 rows). A difference of one or two documents
+  is noise, and several of the deltas above are exactly that.
+- **No held-out set.** The configurations were picked and are reported on the
+  same 30 invoices, so nothing here is an out-of-sample score. The winner is
+  partly fitted to this dataset, and a different batch could reorder the
+  columns, particularly where the gap is one or two invoices.
+- **The dpi screens are smaller still.** 400 and 600 dpi were tried on the
+  first 10 and first 9 invoices only. The 30-invoice numbers exist for 300 dpi.
+- **The page images are renders, not scans.** `pdfplumber` rasterises the clean
+  digital PDF at the chosen dpi: no paper texture, no scanner noise, no skew,
+  no JPEG artefacts, no stamps, no staples. A real scan adds all of that, and
+  nothing here measures it.
+
+The honest summary: the money fields go from "nothing" to half the subtotals
+and a third of the totals, the items table from ~2% to ~25%, and the customer
+name from 0% to 90% — that last one belongs to the segment split, which every
+column here has, not to the image settings, which cost 3.3 points of it in the
+recommended column. It is a real improvement on a path that was a best-effort
+extra, it is a trade rather than a gain on the date and the vendor name, and it
+is still nowhere near the 100% text layer, which remains the supported path and
+is untouched by any of this.
 
 ## Tests
 
 ```bash
-python -m pytest -q      # 54 passed, 1 skipped
+python -m pytest -q      # 64 passed, 1 skipped
 ```
 
 On a machine that has Tesseract and the `ara` data installed the OCR test runs
-instead of skipping, and the same command reports `55 passed`.
+instead of skipping, and the same command reports `65 passed`.
 
 The suite covers the normalisation rules (presentation forms, Arabic-Indic
 digits, four date formats, number parsing), the generator (determinism, the
@@ -296,6 +467,7 @@ test skips itself because Tesseract is not installed there.
 arabic-invoice-extractor/
 ├── run.py                     one command: generate, extract, score, report
 ├── conftest.py                makes the repo importable for pytest
+├── CHANGELOG.md               release notes (Keep a Changelog)
 ├── invoice_extractor/
 │   ├── normalize.py           digits, presentation forms, visual order, dates
 │   ├── pdf_layer.py           pdfplumber wrapper: lines, segments, table cells
@@ -311,7 +483,7 @@ arabic-invoice-extractor/
 ├── evaluation/
 │   ├── metrics.py             normalization-aware exact match and F1
 │   └── baseline.py            the naive comparison
-├── tests/                     54 tests + 1 optional OCR test
+├── tests/                     64 tests + 1 optional OCR test
 │   └── fixtures/              the hand-drawn invoice and its ground truth
 ├── tools/make_assets.py       regenerates the images in assets/
 ├── tools/score_outside_invoice.py  scores the hand-drawn invoice
@@ -368,6 +540,14 @@ Written down rather than hidden:
   companies and amounts. It is a fixture for the harness, not a benchmark, and
   the 100% above should be read as "the pipeline reads its own documents
   correctly", nothing more.
+
+## Project status
+
+Active and under development. Last update: 2026-12-20, the optional OCR path
+and its documentation, see [CHANGELOG.md](CHANGELOG.md). The text-layer path is
+stable at 100% on the committed dataset; what is still open, and what would
+break first on real invoices, is listed under [known
+limitations](#known-limitations).
 
 ## License
 
